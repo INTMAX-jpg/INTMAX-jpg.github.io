@@ -4644,6 +4644,13 @@ function isInsideVisitorCountHitArea(event, container) {
   return event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
 }
 
+function shouldOpenVisitorAnalyticsFromClick(event, container) {
+  if (event.target.closest?.(".zixi-onboarding-overlay")) return false;
+  const target = event.target.closest?.("#busuanzi_container_site_uv.visitor-count-easter-egg, .visitor-count-easter-overlay");
+  if (target) return true;
+  return Boolean(event.isTrusted && container && isInsideVisitorCountHitArea(event, container));
+}
+
 function positionVisitorCountOverlay(container, overlay) {
   const rect = getVisitorCountHitRect(container);
   overlay.hidden = rect.width <= 0 || rect.height <= 0;
@@ -4722,9 +4729,8 @@ function initVisitorCountEasterEgg() {
   if (document.documentElement.dataset.visitorAnalyticsDelegated !== "true") {
     document.documentElement.dataset.visitorAnalyticsDelegated = "true";
     document.addEventListener("click", (event) => {
-      const target = event.target.closest?.("#busuanzi_container_site_uv.visitor-count-easter-egg, .visitor-count-easter-overlay");
       const container = document.querySelector("#busuanzi_container_site_uv.visitor-count-easter-egg");
-      if (!target && (!container || !isInsideVisitorCountHitArea(event, container))) return;
+      if (!shouldOpenVisitorAnalyticsFromClick(event, container)) return;
       openVisitorAnalytics(event);
     }, true);
   }

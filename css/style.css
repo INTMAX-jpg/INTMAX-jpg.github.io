@@ -8914,6 +8914,10 @@ body.home-note-intro-active {
   outline: 2px solid color-mix(in srgb, var(--primary-color) 70%, transparent);
   outline-offset: 2px;
 }
+html.zixi-onboarding-active .visitor-count-easter-overlay,
+body.zixi-onboarding-active .visitor-count-easter-overlay {
+  pointer-events: none;
+}
 .visitor-count-easter-egg:hover,
 .visitor-count-easter-egg:focus-visible {
   color: var(--primary-color);
