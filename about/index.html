@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Zixi, personal blog, photography, notes">
+
+    <meta name="author" content="Zixi">
+
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+
+                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+            }
+
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+
+                // Set data attribute for CSS variables
+                root.setAttribute("data-theme", theme);
+
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+
+            // Set body classes once DOM is ready
+            if (document.readyState !== "loading") {
+                document.body.classList.add(theme + "-mode");
+            } else {
+                document.addEventListener("DOMContentLoaded", () => {
+                    document.body.classList.add(theme + "-mode");
+                    document.body.classList.remove((theme === DARK ? LIGHT : DARK) + "-mode");
+                });
+            }
+        })();
+    </script>
+
+    <!-- Critical CSS to prevent flash -->
+    <style>
+        :root[data-theme="dark"] {
+            --background-color: #202124;
+            --background-color-transparent: rgba(32, 33, 36, 0.6);
+            --second-background-color: #2d2e32;
+            --third-background-color: #34353a;
+            --third-background-color-transparent: rgba(32, 33, 36, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #ffffff;
+            --second-text-color: #eeeeee;
+            --third-text-color: #bebec6;
+            --fourth-text-color: #999999;
+            --default-text-color: #bebec6;
+            --invert-text-color: #373D3F;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(255, 255, 255, 0.08);
+            --shadow-color-2: rgba(255, 255, 255, 0.05);
+        }
+
+        :root[data-theme="light"] {
+            --background-color: #fff;
+            --background-color-transparent: rgba(255, 255, 255, 0.6);
+            --second-background-color: #f8f8f8;
+            --third-background-color: #f2f2f2;
+            --third-background-color-transparent: rgba(241, 241, 241, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #16171a;
+            --second-text-color: #2f3037;
+            --third-text-color: #5e5e5e;
+            --fourth-text-color: #eeeeee;
+            --default-text-color: #373D3F;
+            --invert-text-color: #bebec6;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(0, 0, 0, 0.08);
+            --shadow-color-2: rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+
+        /* Apply body classes as soon as DOM is ready */
+        :root[data-theme="dark"] body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+    </style>
+
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+    <!--- Seo Part-->
+
+    <link rel="canonical" href="https://intmax-jpg.github.io/about/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+
+
+
+
+        <meta name="description" content="Zixi Huang 的中英文个人介绍：计算机科学本科在读，关注大语言模型与 Agent，NeurIPS 2026 共同一作、腾讯 WXG AI 实习生。">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="About Me | Zixi の 自留地">
+<meta property="og:url" content="https://intmax-jpg.github.io/about/">
+<meta property="og:site_name" content="Zixi の 自留地">
+<meta property="og:description" content="Zixi Huang 的中英文个人介绍：计算机科学本科在读，关注大语言模型与 Agent，NeurIPS 2026 共同一作、腾讯 WXG AI 实习生。">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://intmax-jpg.github.io/images/photo.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://intmax-jpg.github.io/images/photo.jpg">
+
+
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/images/photo.jpg" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/photo.jpg">
+    <meta name="theme-color" content="#A31F34">
+    <link rel="shortcut icon" href="/images/photo.jpg">
+    <!--- Page Info-->
+
+    <title>About Me | Zixi の 自留地</title>
+
+
+<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
+
+
+    <!--- Inject Part-->
+
+
+
+<link rel="stylesheet" href="/css/style.css?v=about-2026">
+
+
+
+
+<link rel="stylesheet" href="/css/build/tailwind.css">
+
+
+
+
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+
+
+
+
+
+
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"intmax-jpg.github.io","root":"/","language":"en"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.5,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/01.png","skip_dirs":[]}},"colors":{"primary":"#A31F34","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/photo.jpg","description":"Zixi 的个人博客，记录技术、摄影与生活思考。"},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/images/01.png","dark":"/images/10.png"},"title":"Stay Hungry, Stay Foolish.","subtitle":{"text":["求知若渴，虚心若愚"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":155,"backing_speed":52,"starting_delay":850,"backing_delay":2300,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":false,"style":"default","links":{"github":null,"instagram":null,"zhihu":null,"twitter":null,"email":null},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1"}},"version":"2.8.4","navbar":{"auto_hide":false,"color":{"left":"#f78736","right":"#367df7","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"相册":{"icon":"fa-solid fa-image","path":"/masonry/"},"Links":{"icon":"fa-solid fa-link","submenus":{"LinkedIn":"https://www.linkedin.com/in/ziixiihuang","XHS":"https://xhslink.cn/o/GKMNYhyRjb","CSDN":"https://blog.csdn.net/H13420972436?spm=1011.2266.3001.5343","Github":"https://github.com/INTMAX-jpg"}}},"search":{"enable":false,"preload":true}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":true,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":{"CSDN":{"path":"https://blog.csdn.net/H13420972436?spm=1011.2266.3001.5343","icon":"fa-regular fa-archive"}}},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2005/6/29 05:00:00"};
+    window.lang_ago = {"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"};
+    window.data = {"masonry":true};
+  </script>
+
+    <!--- Fontawesome Part-->
+
+<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+
+
+<link rel="stylesheet" href="/fontawesome/brands.min.css">
+
+
+<link rel="stylesheet" href="/fontawesome/solid.min.css">
+
+
+<link rel="stylesheet" href="/fontawesome/regular.min.css">
+
+
+
+
+
+</head>
+
+
+
+<body>
+	<div class="progress-bar-container">
+
+
+
+	<span class="pjax-progress-bar"></span>
+	<!--        <span class="swup-progress-icon">-->
+	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
+	<!--        </span>-->
+
+</div>
+
+<main class="page-container" id="swup">
+
+
+
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container px-6 md:px-12">
+    <div class="navbar-content transition-navbar ">
+        <div class="left">
+
+            <a class="logo-title" href="/">
+
+                Zixi の 自留地
+
+            </a>
+        </div>
+
+        <div class="right">
+            <!-- PC -->
+            <div class="desktop">
+                <ul class="navbar-list">
+
+
+
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/"
+                                        >
+                                    <i class="fa-regular fa-house fa-fw"></i>
+                                    HOME
+
+                                </a>
+
+                                <!-- Submenu -->
+
+                            </li>
+
+
+
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/masonry/"
+                                        >
+                                    <i class="fa-solid fa-image fa-fw"></i>
+                                    相册
+
+                                </a>
+
+                                <!-- Submenu -->
+
+                            </li>
+
+
+
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="has-dropdown"
+                                   href="#"
+                                        onClick=&#34;return false;&#34;>
+                                    <i class="fa-solid fa-link fa-fw"></i>
+                                    LINKS
+                                    <i class="fa-solid fa-chevron-down fa-fw"></i>
+                                </a>
+
+                                <!-- Submenu -->
+
+                                    <ul class="sub-menu">
+
+                                            <li>
+                                                <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/ziixiihuang">
+                                                    LinkedIn
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a target="_blank" rel="noopener" href="https://xhslink.cn/o/GKMNYhyRjb">
+                                                    XHS
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a target="_blank" rel="noopener" href="https://blog.csdn.net/H13420972436?spm=1011.2266.3001.5343">
+                                                    CSDN
+                                                </a>
+                                            </li>
+
+                                            <li>
+                                                <a target="_blank" rel="noopener" href="https://github.com/INTMAX-jpg">
+                                                    GITHUB
+                                                </a>
+                                            </li>
+
+                                    </ul>
+
+                            </li>
+
+
+                </ul>
+            </div>
+            <!-- Mobile -->
+            <div class="mobile">
+
+                <div class="icon-item navbar-bar">
+                    <div class="navbar-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile sheet -->
+    <div class="navbar-drawer h-dvh w-full absolute top-0 left-0 bg-background-color flex flex-col justify-between">
+        <ul class="drawer-navbar-list flex flex-col px-4 justify-center items-start">
+
+
+
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/"
+                        >
+                            <span>
+                                HOME
+                            </span>
+
+                                <i class="fa-regular fa-house fa-sm fa-fw"></i>
+
+                        </a>
+
+
+
+                    </li>
+
+
+
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/masonry/"
+                        >
+                            <span>
+                                相册
+                            </span>
+
+                                <i class="fa-solid fa-image fa-sm fa-fw"></i>
+
+                        </a>
+
+
+
+                    </li>
+
+
+
+
+                    <li class="drawer-navbar-item-sub text-base my-1.5 flex flex-col w-full">
+
+                        <div class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary cursor-pointer text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                             navbar-data-toggle="submenu-Links"
+                        >
+                            <span>
+                                LINKS
+                            </span>
+
+                                <i class="fa-solid fa-chevron-right fa-sm fa-fw transition-all"></i>
+
+                        </div>
+
+
+
+                            <div class="flex-col items-start px-2 py-2 hidden" data-target="submenu-Links">
+
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           target="_blank" rel="noopener" href="https://www.linkedin.com/in/ziixiihuang">LinkedIn</a>
+                                    </div>
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           target="_blank" rel="noopener" href="https://xhslink.cn/o/GKMNYhyRjb">XHS</a>
+                                    </div>
+
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           target="_blank" rel="noopener" href="https://blog.csdn.net/H13420972436?spm=1011.2266.3001.5343">CSDN</a>
+                                    </div>
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           target="_blank" rel="noopener" href="https://github.com/INTMAX-jpg">GITHUB</a>
+                                    </div>
+
+                            </div>
+
+                    </li>
+
+
+
+
+
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full active"
+                           target="_blank" rel="noopener" href="https://blog.csdn.net/H13420972436?spm=1011.2266.3001.5343"
+                        >
+                            <span>CSDN</span>
+                            <i class="fa-regular fa-archive fa-sm fa-fw"></i>
+                        </a>
+                    </li>
+
+
+        </ul>
+
+        <div class="statistics flex justify-around my-2.5">
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">0</div>
+        <div class="label text-third-text-color text-sm">Tags</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">0</div>
+        <div class="label text-third-text-color text-sm">Categories</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">1</div>
+        <div class="label text-third-text-color text-sm">Posts</div>
+    </a>
+</div>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+		</div>
+
+		<div class="main-content-body transition-fade-up">
+
+
+			<div class="main-content">
+                <div class="post-page-container about-profile-layout">
+                    <article class="article-content-container about-profile" aria-labelledby="about-title">
+                        <header class="about-profile-header">
+                            <div class="about-profile-heading">
+                                <img class="about-profile-avatar" src="/images/photo.jpg" alt="" width="52" height="52">
+                                <div>
+                                    <h1 id="about-title" lang="en">About Me</h1>
+                                    <p class="about-profile-name" lang="en">Zixi Huang</p>
+                                </div>
+                            </div>
+                            <button class="about-language-toggle" type="button" lang="en" aria-controls="about-copy-zh about-copy-en" hidden>English</button>
+                        </header>
+                        <div class="article-content markdown-body about-profile-copy" id="about-copy-zh" lang="zh-CN">
+                            <p class="about-profile-lead">计算机科学本科在读 | 大语言模型与 Agent 研究 | NeurIPS 2026 共同一作 | 腾讯 WXG AI 实习生</p>
+                            <p>我是一名计算机科学本科在读学生，关注 AI 的底层原理与 Agent 的实际应用，在科研、工程和团队领导方面均有扎实经历。</p>
+                            <h2>研究</h2>
+                            <p>我的共同一作论文《Surface Recovery Is Not State Recovery: Pressure–Recovery–Relapse in Multi-Turn LLMs》已被 NeurIPS 2026 接收为海报。我提出了 Pressure-Recovery-Relapse（PRR）评估协议，并构建了受控闭域数据集 CW。我在 CW、MMLU、ARC-Challenge 和开放式 GSM8K 上系统评测了 Qwen2.5、Llama、Gemma、Qwen3 等开源模型。通过训练中间层概率读数并进行匹配激活替换的因果干预，我证明了输出层面的纠正可以与模型内部的答案偏好相分离。数据集与代码均已开源。</p>
+                            <h2>产业实践</h2>
+                            <p>我目前在腾讯 WXG 担任 AI 实习生，关注 AI slop（低质 AI 内容）这一新兴问题。我正在为 AI slop 的某一具体维度设计可靠的定量指标，对不同模型及同一模型的不同 checkpoint 在各后训练阶段进行评测与排序，并计划进一步探索后训练与采样策略的改进，例如 On-Policy Distillation（OPD）。</p>
+                            <h2>基础能力</h2>
+                            <p>我的 GPA 为 3.9/4.0，荣誉项目排名 7/30，计算机专业排名前 8.75%（39/446）。竞赛经历包括：2025 年 MCM/ICM 国际二等奖、2025 年 ICPC 陕西赛区铜奖、全国大学生数学竞赛省级一等奖，以及 2025 年创新创业竞赛校金奖（担任项目负责人与展示人）。</p>
+                            <p>我兼具工程思维与商业视角，希望把所学研究转化为对社会有益的实际应用。</p>
+                            <p class="about-profile-opportunity">我希望寻找深圳或可远程的 AI 相关研究实习机会。</p>
+                            <ul class="about-profile-links">
+                                <li>论文：<a href="https://neurips.cc/virtual/2026/loc/sydney/poster/152116" target="_blank" rel="noopener">NeurIPS 2026 海报</a></li>
+                                <li>GitHub：<a href="https://intmax-jpg.github.io/">intmax-jpg.github.io</a></li>
+                                <li>联系方式：<a href="mailto:1879553812@qq.com">1879553812@qq.com</a></li>
+                            </ul>
+                        </div>
+                        <div class="article-content markdown-body about-profile-copy" id="about-copy-en" lang="en" hidden>
+                            <p class="about-profile-lead">Computer Science undergraduate | LLM &amp; Agent research | NeurIPS 2026 co-first author | AI intern at Tencent WXG</p>
+                            <p>I'm a Computer Science undergraduate focused on the principles behind AI and practical Agent applications, with a strong record in research, engineering, and team leadership.</p>
+                            <h2>Research</h2>
+                            <p>My co-first-author work “Surface Recovery Is Not State Recovery: Pressure–Recovery–Relapse in Multi-Turn LLMs” has been accepted as a poster at NeurIPS 2026. I proposed the Pressure-Recovery-Relapse (PRR) evaluation protocol and built CW, a controlled closed-world dataset. I evaluated open-source models including Qwen2.5, Llama, Gemma, and Qwen3 on CW, MMLU, ARC-Challenge, and free-form GSM8K. I trained intermediate-layer probability readouts and used matched activation replacement to show that output-level corrections can be dissociated from internal answer preferences. The dataset and code are open source.</p>
+                            <h2>Industry</h2>
+                            <p>I'm currently an AI intern at Tencent WXG, working on the emerging issue of AI slop. I'm developing reliable quantitative metrics for a specific dimension of AI slop, evaluating and ranking models and checkpoints across post-training stages, and planning to explore post-training and sampling improvements such as On-Policy Distillation (OPD).</p>
+                            <h2>Foundations</h2>
+                            <p>I maintain a GPA of 3.9/4.0, ranked 7/30 in the Honors Program and top 8.75% (39/446) in the CS major. My competition record includes an International Second Prize at MCM/ICM 2025, a Provincial Bronze Medal at the 2025 ICPC Shaanxi Contest, a Provincial First Prize in the National Undergraduate Mathematics Competition, and a University Gold Medal at the 2025 Innovation and Entrepreneurship Competition, where I served as project lead and presenter.</p>
+                            <p>I combine an engineering mindset with a business perspective, and I'm eager to turn research into practical, socially beneficial applications.</p>
+                            <p class="about-profile-opportunity">I'm open to AI-related research internships in Shenzhen or remote.</p>
+                            <ul class="about-profile-links">
+                                <li>Paper: <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/152116" target="_blank" rel="noopener">NeurIPS 2026 Poster</a></li>
+                                <li>GitHub: <a href="https://intmax-jpg.github.io/">intmax-jpg.github.io</a></li>
+                                <li>Reach me at <a href="mailto:23009290041@stu.xidian.edu.cn">23009290041@stu.xidian.edu.cn</a></li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+                <script data-swup-reload-script>
+                    (() => {
+                        const toggle = document.querySelector(".about-language-toggle");
+                        const chinese = document.getElementById("about-copy-zh");
+                        const english = document.getElementById("about-copy-en");
+                        toggle.hidden = false;
+                        toggle.addEventListener("click", () => {
+                            const showEnglish = english.hidden;
+                            chinese.hidden = showEnglish;
+                            english.hidden = !showEnglish;
+                            toggle.textContent = showEnglish ? "简体中文" : "English";
+                            toggle.lang = showEnglish ? "zh-CN" : "en";
+                        });
+                    })();
+                </script>
+            </div>
+        </div>
+
+        <div class="main-content-footer">
+			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+
+        <div class="text-center">
+            &copy;
+
+              <span>2005</span>
+              -
+
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Zixi</a>
+
+
+
+
+        </div>
+
+            <script data-swup-reload-script src="https://cn.vercount.one/js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">VISITOR COUNT</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+
+
+                    <span id="busuanzi_container_site_pv" class="lg:!block">
+                        <span class="text-sm">TOTAL PAGE VIEWS</span>
+                        <span id="busuanzi_value_site_pv"></span>
+                    </span>
+
+            </div>
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="text-sm lg:block">Built and maintained by Zixi.</span>
+            <span class="text-sm lg:block">Writing, photography, and notes.</span>
+        </div>
+
+
+            <div>
+                已在🌍上生活 <span class="odometer" id="runtime_days" ></span> 天 <span class="odometer" id="runtime_hours"></span> 小时 <span class="odometer" id="runtime_minutes"></span> 分钟 <span class="odometer" id="runtime_seconds"></span> 秒
+            </div>
+            <div class="birthday-countdown next-birthday-countdown">
+                距离<span id="next_birthday_age"></span>岁生日还有 <span class="odometer" id="next_birthday_days"></span> 天（<span id="next_birthday_date"></span>）
+            </div>
+            <div class="birthday-countdown">
+                距离100岁生日还有 <span class="odometer" id="birthday_days"></span> 天
+            </div>
+
+
+            <script data-swup-reload-script>
+                try {
+                    function odometer_init() {
+                    const elements = document.querySelectorAll('.odometer');
+                    elements.forEach(el => {
+                        new Odometer({
+                            el,
+                            format: '( ddd).dd',
+                            duration: 200
+                        });
+                    });
+                    }
+                    odometer_init();
+                } catch (error) {}
+            </script>
+
+
+
+    </div>
+</footer>
+		</div>
+	</div>
+
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+
+
+
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog fa-spin"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+
+
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container">
+	<img src="">
+</div>
+
+
+
+</main>
+
+
+
+<script src="/js/build/libs/Swup.min.js"></script>
+
+<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    const swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+</script>
+
+
+
+
+
+<script src="/js/build/tools/imageViewer.js" type="module"></script>
+
+<script src="/js/build/utils.js" type="module"></script>
+
+<script src="/js/build/main.js" type="module"></script>
+
+<script src="/js/build/layouts/navbarShrink.js" type="module"></script>
+
+<script src="/js/build/tools/scrollTopBottom.js" type="module"></script>
+
+<script src="/js/build/tools/lightDarkSwitch.js" type="module"></script>
+
+<script src="/js/build/layouts/categoryList.js" type="module"></script>
+
+
+
+
+
+
+<script src="/js/build/tools/codeBlock.js" type="module"></script>
+
+
+
+
+
+<script src="/js/build/layouts/lazyload.js" type="module"></script>
+
+
+
+
+
+<script src="/js/build/tools/runtime.js"></script>
+
+
+<script src="/js/build/libs/odometer.min.js"></script>
+
+
+<link rel="stylesheet" href="/assets/odometer-theme-minimal.css">
+
+
+
+
+
+<script src="/js/build/libs/Typed.min.js"></script>
+
+
+<script src="/js/build/plugins/typed.js" type="module"></script>
+
+
+
+
+
+
+
+<script src="/js/build/libs/minimasonry.min.js"></script>
+
+
+<script src="/js/build/plugins/masonry.js" type="module"></script>
+
+
+
+
+
+<script src="/js/build/libs/anime.min.js"></script>
+
+
+
+
+
+
+<script src="/js/build/tools/tocToggle.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/layouts/toc.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/plugins/tabs.js" type="module" data-swup-reload-script=""></script>
+
+
+
+
+<script src="/js/build/libs/moment-with-locales.min.js" data-swup-reload-script=""></script>
+
+
+<script src="/js/build/layouts/essays.js" type="module" data-swup-reload-script=""></script>
+
+
+
+
+
+
+<script src="/js/blog-interactions.js" type="module"></script>
+</body>
+
+</html>
